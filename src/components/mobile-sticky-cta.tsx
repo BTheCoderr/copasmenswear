@@ -24,6 +24,7 @@ export function MobileStickyCta() {
       <div className="pointer-events-auto border-t border-white/[0.08] bg-gradient-to-t from-ink via-ink/95 to-ink/80 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 backdrop-blur-xl supports-[backdrop-filter]:from-ink/92">
         <Link
           href="/appointments"
+          aria-label="Reserve a private fitting at Copa's Men Wear"
           className="mx-auto flex min-h-14 max-w-lg items-center justify-center rounded-sm border border-gold/45 bg-gold/[0.12] text-center text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-cream shadow-[0_0_0_1px_rgba(197,168,90,0.2)_inset,0_-8px_32px_rgba(0,0,0,0.4)] transition-[background-color,border-color,transform] active:scale-[0.99] active:bg-gold/18"
         >
           Reserve a fitting

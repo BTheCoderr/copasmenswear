@@ -30,7 +30,7 @@ export function ExperienceSection() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 lg:items-start">
           <FadeIn>
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.4em] text-gold">
-              The Copa experience
+              {"The Copa's Men Wear experience"}
             </p>
             <h2
               id="experience-heading"
@@ -46,7 +46,7 @@ export function ExperienceSection() {
               “Confidence sits in the shoulder — everything else is commentary.”
             </blockquote>
             <p className="mt-4 text-xs font-medium uppercase tracking-[0.25em] text-mist">
-              — Copa atelier note
+              {"— Copa's Men Wear atelier note"}
             </p>
           </FadeIn>
 

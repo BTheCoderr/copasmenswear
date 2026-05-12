@@ -1,31 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { EditorialImage } from "@/components/editorial-image";
+import { editorialImages } from "@/lib/site-images";
 import { FadeIn } from "./fade-in";
-
-const tiles = [
-  {
-    src: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&q=80&w=1400",
-    alt: "Close detail of tailored navy suit fabric and lapel",
-    caption: "Silhouette study",
-    span: "lg:col-span-2 lg:row-span-2",
-    aspect: "aspect-[4/5] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[28rem]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&q=80&w=900",
-    alt: "Stack of folded dress shirts in neutral tones",
-    caption: "Shirting discipline",
-    span: "lg:col-span-1",
-    aspect: "aspect-square sm:aspect-[5/4]",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1610652492500-d90349f4b84f?auto=format&fit=crop&q=80&w=900",
-    alt: "Leather dress shoes on dark surface",
-    caption: "The last inch",
-    span: "lg:col-span-1",
-    aspect: "aspect-square sm:aspect-[5/4]",
-  },
-];
 
 export function EditorialSection() {
   return (
@@ -54,18 +31,19 @@ export function EditorialSection() {
         </FadeIn>
 
         <div className="mt-12 grid gap-3 sm:gap-5 lg:grid-cols-3 lg:grid-rows-2">
-          {tiles.map((tile, i) => (
+          {editorialImages.map((tile, i) => (
             <FadeIn
               key={tile.caption}
               delay={i * 0.05}
               className={`group relative overflow-hidden rounded-sm border border-white/[0.06] bg-graphite ${tile.span} ${tile.aspect}`}
             >
-              <Image
+              <EditorialImage
                 src={tile.src}
                 alt={tile.alt}
                 fill
-                className="object-cover transition-[transform,opacity] duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-hover:opacity-95"
                 sizes="(min-width: 1024px) 33vw, 100vw"
+                className="absolute inset-0"
+                imageClassName="transition-[transform,opacity] duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-hover:opacity-95"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/10" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
@@ -73,7 +51,7 @@ export function EditorialSection() {
                   {tile.caption}
                 </p>
                 <span className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold/90 sm:inline">
-                  Copa
+                  COPA
                 </span>
               </div>
             </FadeIn>

@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default:
-      "Copa Menswear | Luxury Menswear & Bespoke Tailoring in Providence, RI",
-    template: "%s · Copa Menswear",
+      "Copa's Men Wear | Men's Formal Wear & Tailoring · Providence, RI",
+    template: "%s · Copa's Men Wear",
   },
   description:
-    "Copa Menswear — Providence tailoring for suits, tuxedos, weddings, and prom. Measured fit, Italian discipline, human rooms. Alterations and accessories.",
+    "Men's formal wear, tailoring, and alterations in Providence — private fittings for suits, tuxedos, wedding, and prom. By appointment.",
   keywords: [
     "menswear Providence",
     "tailored suits Rhode Island",
@@ -38,23 +38,23 @@ export const metadata: Metadata = {
     "prom tuxedo Providence",
     "mens alterations Providence",
     "luxury menswear",
-    "bespoke tailoring",
-    "Copa Menswear",
+    "tailoring Providence",
+    "Copa's Men Wear",
   ],
-  authors: [{ name: "Copa Menswear" }],
-  creator: "Copa Menswear",
+  authors: [{ name: "Copa's Men Wear" }],
+  creator: "Copa's Men Wear",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Copa Menswear",
-    title: "Copa Menswear | Providence Luxury Menswear & Tailoring",
+    siteName: "Copa's Men Wear",
+    title: "Copa's Men Wear | Men's Formal Wear & Tailoring · Providence",
     description:
-      "Suits, tuxedos, weddings, prom — measured in Providence with tailoring poise and rooms that respect your time.",
+      "Private fittings for suits, tuxedos, wedding, and prom. Tailoring and alterations by appointment.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Copa Menswear | Providence Luxury Menswear",
+    title: "Copa's Men Wear | Men's Formal Wear & Tailoring",
     description:
       "Cut for the room you’re entering. Tailored for who you already are.",
   },

@@ -1,39 +1,35 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+
+import { EditorialImage } from "@/components/editorial-image";
+import { detailsImages, promImages, weddingImages } from "@/lib/site-images";
 import { FadeIn } from "./fade-in";
 
 const occasions = [
   {
-    id: "wedding",
+    id: "wedding" as const,
     kicker: "Wedding",
     title: "Vows first. Volume never.",
     body: "Black tie, soft structure, and cloth that keeps its nerve from first look to last dance — tailored so you’re present for her, not your lapels.",
-    href: "#weddings",
-    image:
-      "https://images.unsplash.com/photo-1590661910355-ee17a23b5350?auto=format&fit=crop&q=80&w=1200",
-    alt: "Groom in elegant tailored suit adjusting cuff",
+    href: "/#weddings",
+    ...weddingImages[0],
   },
   {
-    id: "prom",
+    id: "prom" as const,
     kicker: "Prom",
     title: "Sharp enough to mean it. Young enough to own it.",
     body: "No rental guesswork — proportion, palette, and fit that reads grown in the photograph and easy on the dance floor.",
     href: "/appointments",
-    image:
-      "https://images.unsplash.com/photo-1594938298603-c8148c4dae90?auto=format&fit=crop&q=80&w=1200",
-    alt: "Young man in formal black suit jacket detail",
+    ...promImages.primary,
   },
   {
-    id: "bespoke",
+    id: "bespoke" as const,
     kicker: "Tailoring",
     title: "Cut from posture — not Pinterest.",
     body: "Suits, sport coats, shirts — and the alterations that redeem what you already own. Work measured in millimeters, explained in plain language.",
-    href: "#craft",
-    image:
-      "https://images.unsplash.com/photo-1594938297222-8ac84b698efd?auto=format&fit=crop&q=80&w=1200",
-    alt: "Tailor measuring fabric with tape on work table",
+    href: "/#craft",
+    ...detailsImages.bespokeCard,
   },
 ];
 
@@ -70,12 +66,13 @@ export function OccasionsSection() {
                     i % 2 === 1 ? "lg:order-2" : ""
                   }`}
                 >
-                  <Image
-                    src={item.image}
+                  <EditorialImage
+                    src={item.src}
                     alt={item.alt}
                     fill
-                    className="object-cover transition-[transform,filter] duration-[1.25s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-hover:brightness-[1.05]"
                     sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="absolute inset-0"
+                    imageClassName="transition-[transform,filter] duration-[1.25s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-hover:brightness-[1.05]"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent opacity-70" />
                 </div>

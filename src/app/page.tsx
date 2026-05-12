@@ -10,12 +10,14 @@ import { TestimonialsSection } from "@/components/testimonials-section";
 import { VisitShowroomSection } from "@/components/visit-showroom-section";
 import { WeddingSuitsSection } from "@/components/wedding-suits-section";
 
+/* JSON-LD: city-level address only until streetAddress is published. */
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ClothingStore",
-  name: "Copa Menswear",
+  name: "Copa's Men Wear",
   description:
-    "Luxury menswear, tailored suits, tuxedos, wedding and prom attire, custom tailoring, and alterations in Providence, Rhode Island.",
+    "Men's formal wear, tailoring, and alterations in Providence, Rhode Island. Private fittings by appointment.",
+
   url: "https://copamenswear.com",
   address: {
     "@type": "PostalAddress",
@@ -36,7 +38,7 @@ export default function Home() {
       />
       <main
         id="main"
-        className="flex min-h-0 flex-1 flex-col pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-0"
+        className="scroll-mt-24 flex min-h-0 flex-1 flex-col pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-0"
       >
         <Hero />
         <AboutSection />

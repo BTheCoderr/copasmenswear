@@ -1,39 +1,38 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
+
+import { EditorialImage } from "@/components/editorial-image";
+import { weddingImages } from "@/lib/site-images";
 import { FadeIn } from "./fade-in";
 
 const easeLux = [0.22, 1, 0.36, 1] as const;
 
-const gallery = [
+const weddingGalleryLayout = [
   {
-    src: "https://images.unsplash.com/photo-1590661910355-ee17a23b5350?auto=format&fit=crop&q=85&w=1600",
-    alt: "Groom in tailored suit — soft window light, editorial composition",
     className:
       "col-span-2 row-span-2 aspect-[4/5] sm:aspect-auto sm:min-h-[20rem] lg:min-h-0",
     sizes: "(min-width: 1024px) 50vw, 100vw",
   },
   {
-    src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=85&w=900",
-    alt: "Wedding ceremony detail — elegant formal attire",
     className: "col-span-1 aspect-[5/6]",
     sizes: "(min-width: 1024px) 25vw, 50vw",
   },
   {
-    src: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&q=85&w=900",
-    alt: "Celebration moment — timeless black tie elegance",
     className: "col-span-1 aspect-[5/6]",
     sizes: "(min-width: 1024px) 25vw, 50vw",
   },
   {
-    src: "https://images.unsplash.com/photo-1469371670808-613ccf69d6de?auto=format&fit=crop&q=85&w=1200",
-    alt: "Groomsmen in coordinated suits — classic wedding party",
     className: "col-span-2 aspect-[21/9] sm:aspect-[2/1]",
     sizes: "(min-width: 1024px) 100vw, 100vw",
   },
-];
+] as const;
+
+const gallery = weddingImages.map((img, i) => ({
+  ...img,
+  ...weddingGalleryLayout[i],
+}));
 
 const packages = [
   {
@@ -125,12 +124,13 @@ export function WeddingSuitsSection() {
                 transition={{ duration: 0.75, delay: i * 0.06, ease: easeLux }}
                 className={`group relative overflow-hidden rounded-sm border border-white/[0.07] bg-graphite ${item.className}`}
               >
-                <Image
+                <EditorialImage
                   src={item.src}
                   alt={item.alt}
                   fill
-                  className="object-cover transition-[transform,filter] duration-[1.15s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-hover:brightness-[1.06]"
                   sizes={item.sizes}
+                  className="absolute inset-0"
+                  imageClassName="transition-[transform,filter] duration-[1.15s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-hover:brightness-[1.06]"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-ink/20 opacity-80 transition-opacity duration-500 group-hover:opacity-90" />
                 <div className="pointer-events-none absolute inset-0 opacity-0 mix-blend-soft-light transition-opacity duration-500 group-hover:opacity-100" style={{ background: "linear-gradient(120deg, transparent 30%, rgba(197,168,90,0.15) 50%, transparent 70%)" }} />
@@ -238,7 +238,7 @@ export function WeddingSuitsSection() {
               </span>
             </Link>
             <Link
-              href="#occasions"
+              href="/#occasions"
               className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-mist transition-colors hover:text-cream"
             >
               Continue to occasions

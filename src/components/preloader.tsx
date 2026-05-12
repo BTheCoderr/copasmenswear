@@ -101,7 +101,7 @@ export function Preloader() {
             ease: easeLux,
           }}
         >
-          Menswear
+          Men Wear
         </motion.p>
 
         <div className="mt-9 flex w-[min(11.5rem,52vw)] flex-col items-center gap-1.5">

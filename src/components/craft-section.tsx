@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { EditorialImage } from "@/components/editorial-image";
+import { craftImages } from "@/lib/site-images";
 import { FadeIn } from "./fade-in";
 
 const steps = [
@@ -31,12 +32,13 @@ export function CraftSection() {
       <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-10">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-16 lg:items-center">
           <FadeIn className="relative aspect-[4/5] overflow-hidden rounded-sm border border-white/[0.06] sm:aspect-[16/11] lg:aspect-[5/6]">
-            <Image
-              src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200"
-              alt="Warm ambient light on menswear display with texture and shadow"
+            <EditorialImage
+              src={craftImages.primary.src}
+              alt={craftImages.primary.alt}
               fill
-              className="object-cover"
               sizes="(min-width: 1024px) 45vw, 100vw"
+              className="absolute inset-0"
+              imageClassName="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-tr from-ink/60 via-transparent to-ink/30" />
             <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">

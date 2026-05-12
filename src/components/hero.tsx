@@ -1,8 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
+
+import { EditorialImage } from "@/components/editorial-image";
+import { heroImages } from "@/lib/site-images";
 
 const easeLux = [0.22, 1, 0.36, 1] as const;
 
@@ -54,13 +56,14 @@ export function Hero() {
           animate={{ scale: 1 }}
           transition={{ duration: 1.85, ease: easeLux }}
         >
-          <Image
-            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=85&w=2400"
-            alt="Editorial portrait — tailored formal menswear in chiaroscuro light"
+          <EditorialImage
+            src={heroImages.primary.src}
+            alt={heroImages.primary.alt}
             fill
             priority
-            className="object-cover object-[center_18%]"
             sizes="100vw"
+            className="absolute inset-0 min-h-full min-w-full"
+            imageClassName="object-cover object-[center_18%]"
           />
         </motion.div>
 
@@ -130,7 +133,7 @@ export function Hero() {
             variants={itemSubtle}
             className="mb-5 text-[0.6rem] font-semibold uppercase tracking-[0.38em] text-gold sm:mb-6 sm:text-[0.625rem] sm:tracking-[0.42em] md:text-[0.65rem]"
           >
-            Copa · Providence
+            {"Copa's Men Wear · Providence"}
           </motion.p>
 
           <motion.h1
@@ -183,7 +186,7 @@ export function Hero() {
               <span className="relative">Reserve a fitting</span>
             </Link>
             <Link
-              href="#occasions"
+              href="/#occasions"
               className="inline-flex min-h-[3.25rem] items-center justify-center rounded-sm border border-white/[0.12] bg-white/[0.02] px-9 py-3.5 text-center text-[0.7rem] font-semibold uppercase tracking-[0.26em] text-warm-white/92 backdrop-blur-[2px] transition-[border-color,background-color,color] duration-500 hover:border-gold/30 hover:bg-white/[0.04] hover:text-cream sm:min-w-[14rem]"
             >
               View occasions

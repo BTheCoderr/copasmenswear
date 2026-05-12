@@ -4,14 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const nav = [
-  { href: "#about", label: "About" },
-  { href: "#weddings", label: "Weddings" },
-  { href: "#occasions", label: "Occasions" },
-  { href: "#editorial", label: "Editorial" },
-  { href: "#craft", label: "Craft" },
-  { href: "#gallery", label: "Gallery" },
-];
+import { homeSectionNav } from "@/lib/home-nav";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -46,14 +39,14 @@ export function SiteHeader() {
         <Link
           href="/"
           className="group -ml-2 flex min-h-12 min-w-12 flex-col justify-center px-2 leading-none"
-          aria-label="Copa Menswear home"
+          aria-label="Copa's Men Wear home"
           onClick={() => setOpen(false)}
         >
           <span className="font-serif text-lg tracking-[0.16em] text-warm-white transition-colors group-hover:text-cream sm:text-[1.35rem] sm:tracking-[0.18em]">
             COPA
           </span>
           <span className="mt-0.5 text-[0.6rem] font-medium uppercase tracking-[0.34em] text-mist sm:text-[0.65rem]">
-            Menswear
+            Men Wear
           </span>
         </Link>
 
@@ -61,7 +54,7 @@ export function SiteHeader() {
           className="hidden items-center gap-10 md:flex"
           aria-label="Primary"
         >
-          {nav.map((item) => (
+          {homeSectionNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -74,7 +67,7 @@ export function SiteHeader() {
             href="/appointments"
             className="rounded-full border border-gold/40 bg-gold-glow px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-cream transition-[background-color,border-color,color] hover:border-gold/70 hover:bg-gold/10"
           >
-            Visit
+            Reserve a fitting
           </Link>
         </nav>
 
@@ -127,7 +120,7 @@ export function SiteHeader() {
               aria-label="Mobile primary"
             >
               <ul className="flex flex-col gap-1">
-                {nav.map((item, i) => (
+                {homeSectionNav.map((item, i) => (
                   <motion.li
                     key={item.href}
                     initial={reduce ? undefined : { opacity: 0, x: -12 }}

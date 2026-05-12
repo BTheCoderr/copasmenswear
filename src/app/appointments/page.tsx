@@ -2,25 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AppointmentForm } from "./appointment-form";
+import { PLACEHOLDER_BUSINESS } from "@/lib/placeholder-business";
 
 export const metadata: Metadata = {
   title: "Private appointment",
   description:
-    "Request a private styling visit at Copa Menswear — Providence’s luxury menswear and tailoring atelier.",
+    "Request a private styling visit at Copa's Men Wear — men's formal wear and tailoring in Providence, by appointment.",
   openGraph: {
-    title: "Private appointment · Copa Menswear",
+    title: "Private appointment · Copa's Men Wear",
     description:
-      "Concierge intake for fittings, weddings, prom, and custom tailoring in Providence, RI.",
+      "Appointment request for fittings, weddings, prom, and tailoring in Providence, RI.",
   },
 };
 
 export default function AppointmentsPage() {
   return (
-    <main className="flex min-h-0 flex-1 flex-col border-t border-white/[0.06] bg-charcoal">
+    <main
+      id="main"
+      className="flex min-h-0 flex-1 flex-col scroll-mt-24 border-t border-white/[0.06] bg-charcoal"
+    >
       <div className="mx-auto w-full max-w-6xl px-6 py-16 sm:px-8 sm:py-20 lg:grid lg:grid-cols-12 lg:gap-16 lg:px-10 lg:py-28">
         <header className="lg:col-span-5">
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.42em] text-gold">
-            Copa · Providence
+            {"Copa's Men Wear · Providence"}
           </p>
           <h1 className="mt-5 font-serif text-[clamp(2rem,4.5vw,3.25rem)] font-light leading-[1.06] tracking-tight text-warm-white">
             Reserve a private appointment.
@@ -54,10 +58,14 @@ export default function AppointmentsPage() {
           <p className="mt-8 text-center text-[0.65rem] uppercase tracking-[0.2em] text-mist/75 lg:text-left">
             Prefer voice?{" "}
             <a
-              href="tel:+14015550140"
+              href={PLACEHOLDER_BUSINESS.phoneHref}
               className="text-cream underline decoration-gold/30 underline-offset-4 transition-colors hover:text-gold"
             >
               Call the atelier
+              <span className="sr-only">
+                {" "}
+                {PLACEHOLDER_BUSINESS.phoneDisplay}
+              </span>
             </a>
           </p>
         </div>

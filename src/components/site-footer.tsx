@@ -1,13 +1,9 @@
 import Link from "next/link";
 
+import { homeSectionNav } from "@/lib/home-nav";
+
 const footerNav = [
-  { href: "#about", label: "About" },
-  { href: "#weddings", label: "Weddings" },
-  { href: "#occasions", label: "Occasions" },
-  { href: "#editorial", label: "Editorial" },
-  { href: "#craft", label: "Craft" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#contact", label: "Showroom" },
+  ...homeSectionNav,
   { href: "/appointments", label: "Appointments" },
 ];
 
@@ -24,7 +20,7 @@ export function SiteFooter() {
               COPA
             </p>
             <p className="mt-2 text-xs font-medium uppercase tracking-[0.28em] text-mist">
-              Menswear
+              Men Wear
             </p>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-mist">
               Tailored suiting, occasion dressing, alterations — the labor you
@@ -77,7 +73,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/[0.06] pt-10 text-[0.7rem] uppercase tracking-[0.2em] text-mist sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Copa Menswear. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {"Copa's Men Wear"}. All rights reserved.</p>
           <p className="text-white/35">Suits · Alterations · Accessories · Providence</p>
         </div>
       </div>

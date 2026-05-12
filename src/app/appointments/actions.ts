@@ -42,7 +42,7 @@ export async function submitAppointment(
   await new Promise((r) => setTimeout(r, 750));
 
   if (process.env.NODE_ENV === "development") {
-    console.info("[Copa appointment intake]", {
+    console.info("[Copa's Men Wear appointment intake]", {
       occasion,
       name,
       phone,

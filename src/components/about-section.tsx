@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import Image from "next/image";
+import { EditorialImage } from "@/components/editorial-image";
+import { aboutImages } from "@/lib/site-images";
 import { FadeIn } from "./fade-in";
 
 const easeLux = [0.22, 1, 0.36, 1] as const;
@@ -51,7 +52,7 @@ export function AboutSection() {
 
             <FadeIn delay={0.1} className="relative mt-8 space-y-5 text-[0.9375rem] leading-[1.75] text-mist sm:text-base sm:leading-[1.8]">
               <p>
-                Copa is a Providence room built on patience —{" "}
+                {"Copa's Men Wear is a Providence room built on patience —"}{" "}
                 <span className="text-warm-white/95">
                   tape measure, eye, and conversation
                 </span>
@@ -100,12 +101,13 @@ export function AboutSection() {
                 viewport={{ once: true, margin: "-10% 0px" }}
                 transition={{ duration: 1.05, ease: easeLux }}
               >
-                <Image
-                  src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&q=85&w=1200"
-                  alt="Portrait in tailored menswear — thoughtful fit and proportion"
+                <EditorialImage
+                  src={aboutImages.portrait.src}
+                  alt={aboutImages.portrait.alt}
                   fill
-                  className="object-cover object-[center_15%]"
                   sizes="(min-width: 1024px) 42vw, 90vw"
+                  className="absolute inset-0"
+                  imageClassName="object-cover object-[center_15%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/65 via-ink/5 to-ink/25" />
                 <div className="absolute inset-0 bg-gradient-to-r from-ink/30 via-transparent to-transparent" />
